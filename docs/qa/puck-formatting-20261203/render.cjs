@@ -1,5 +1,5 @@
 const fs=require('fs'),path=require('path'),cp=require('child_process'),Module=require('module'),assert=require('assert/strict');
-const root=path.resolve(__dirname,'../..'),out=__dirname,sourceFile=path.join(root,'app/(tabs)/map.tsx');
+const root=cp.execFileSync('git',['rev-parse','--show-toplevel'],{cwd:__dirname,encoding:'utf8'}).trim(),out=process.env.GATHR_RENDER_OUT||__dirname,sourceFile=path.join(root,'app/(tabs)/map.tsx');
 const React=require('react'),RNW=require('react-native-web'),babel=require('@babel/core'),traverse=require('@babel/traverse').default;
 const {renderToStaticMarkup}=require('react-dom/server'),h=React.createElement;
 global.__DEV__=false;
