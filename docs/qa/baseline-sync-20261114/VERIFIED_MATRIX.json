@@ -15,9 +15,9 @@
       "moduleCount": 2581,
       "finalEasAssetCount": 112,
       "deviceAdoptionVerified": false,
-      "phoneBehaviourVerified": false,
-      "userAccepted": false,
-      "status": "verified-newest-platform-update",
+      "phoneBehaviourVerified": true,
+      "userAccepted": true,
+      "status": "user-accepted-platform-baseline",
       "startupDelayRepairIncluded": true,
       "tapRoute": "completed tap with native fallback",
       "scope": "Preserved accepted taps, ripples, durable cache, guest auth and logo placement; location-dot clearance retains full marker formatting with original bounded displacement. Constrained layouts keep the full original marker.",
@@ -46,7 +46,10 @@
       "traceLogoGapPoints": 8,
       "nativeLogoPlacementVerified": false,
       "fullMarkerPuckClearanceIncluded": true,
-      "traceLogoPlacementPreviouslyAcceptedByUser": true
+      "traceLogoPlacementPreviouslyAcceptedByUser": true,
+      "userAcceptedAtUTC": "2026-12-04T01:12:04.0968540Z",
+      "phoneBehaviourVerificationMethod": "User confirmation of cluster formatting fix",
+      "acceptedBaselineRecord": "docs/qa/puck-formatting-20261203/ACCEPTED_BASELINE.json"
     },
     {
       "channel": "production",

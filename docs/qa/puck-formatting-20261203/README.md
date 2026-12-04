@@ -14,3 +14,7 @@ No change to map camera, native location puck, tap delivery, callout behavior, v
 - Render generation uses `render.cjs`, with fixture font and SVG adapters. Native animation timing is covered separately by the unchanged Hybrid tests, not asserted from the static render.
 
 The iPhone's actual appearance and adoption remain pending user verification after publication. Only iOS Production is the release target for this iteration.
+
+## Accepted baseline
+
+Craig confirmed the released fix resolved the issue and requested that it become the new baseline. See ACCEPTED_BASELINE.json. Carry this fix and every earlier accepted change into future work. This confirmation covers iOS Production OTA 01a23e89; it does not establish adoption on other targets or independent footer verification.

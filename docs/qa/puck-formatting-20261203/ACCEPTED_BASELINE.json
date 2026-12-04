@@ -1,0 +1,19 @@
+{
+  "status": "USER_ACCEPTED_BASELINE",
+  "acceptedAtUTC": "2026-12-04T01:12:04.0968540Z",
+  "confirmation": "Yep that got it , make sure it’s the new baseline",
+  "scope": "Cluster formatting is retained when clearing the user location dot",
+  "channel": "production",
+  "platform": "ios",
+  "runtime": "1.1.20",
+  "sourceCommit": "d154d877fa894967f7d6cf134e56cc9076410201",
+  "updateId": "01a23e89-186c-76fb-a246-7240ba396a03",
+  "groupId": "61cc4a2a-72e8-4f03-8554-3ba39f4fe257",
+  "implementationBranch": "codex/app-ui-changes",
+  "releaseBranch": "codex/ios-cold-start-20261115",
+  "phoneBehaviourConfirmedByUser": true,
+  "verificationMethod": "User reported that the released fix resolved the screenshot-reported bug",
+  "independentFooterAdoptionVerified": false,
+  "otherTargetsAcceptanceInferred": false,
+  "continuity": "Retain this fix together with all previously accepted taps, ripples, durable public cache, guest authentication and logo placement in subsequent work"
+}
