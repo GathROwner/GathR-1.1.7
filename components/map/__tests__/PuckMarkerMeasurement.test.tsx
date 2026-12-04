@@ -26,7 +26,7 @@ describe('native marker variant measurement', () => {
     expect(tree.root.findAllByType(View).filter(v => v.props.onLayout)[0].props.pointerEvents).toBe('auto');
     act(() => tree.unmount());
   });
-  it('settles compact→normal transitions without equal-layout feedback and remeasures changed count/font size', async () => {
+  it('keeps the rich content visible through blocked clearance, count changes and full-marker displacement', async () => {
     jest.useFakeTimers();
     const cluster = { id: 'city', venues: [{ longitude: 200, latitude: 390 }] } as Cluster;
     const clusters = [cluster]; const map = { current: { getPointInView: jest.fn(async (p: number[]) => p), getCoordinateFromView: jest.fn(async (p: number[]) => p) } };
@@ -41,15 +41,21 @@ describe('native marker variant measurement', () => {
     const flush = async () => { await act(async () => { jest.advanceTimersByTime(81); for (let i = 0; i < 30; i++) await Promise.resolve(); }); };
     act(() => { tree = renderer.create(<Probe />); });
     act(() => { measure(0, 180, 180); measure(1, 36, 24); layout.onMapIdle(); }); await flush();
-    expect(layout.offsets.city.compact).toBe(true);
+    expect(layout.offsets.city).toBeUndefined();
+    expect(tree.root.findByType(PuckMarkerMeasurement).props.compact).toBe(false);
     const calls = map.current.getPointInView.mock.calls.length;
     act(() => { measure(0, 180, 180); measure(1, 36, 24); }); await flush();
-    expect(map.current.getPointInView).toHaveBeenCalledTimes(calls); expect(layout.offsets.city.compact).toBe(true);
+    expect(map.current.getPointInView).toHaveBeenCalledTimes(calls); expect(layout.offsets.city).toBeUndefined();
     act(() => { tree.update(<Probe count="500" />); measure(1, 52, 90); });
     expect(layout.offsets).toEqual({}); await flush();
-    expect(layout.offsets.city.compact).toBe(true);
-    expect(map.current.getCoordinateFromView).toHaveBeenLastCalledWith([200, 406]);
+    expect(layout.offsets.city).toBeUndefined();
+    expect(map.current.getCoordinateFromView).not.toHaveBeenCalled();
     expect(tree.root.findByType(PuckMarkerMeasurement).props.countLabel).toBe('500');
+    act(() => measure(0, 140, 100)); await flush();
+    expect(layout.offsets.city).toEqual({ anchor: [200, 390], coordinate: [200, 416] });
+    const visible = tree.root.findAllByType(View).filter(v => v.props.onLayout);
+    expect(visible[0].props.pointerEvents).toBe('auto'); expect(visible[0].props.accessibilityElementsHidden).toBe(false);
+    expect(visible[1].props.pointerEvents).toBe('none'); expect(visible[1].props.accessibilityElementsHidden).toBe(true);
     act(() => layout.onCameraChanged()); expect(layout.offsets).toEqual({});
     expect(tree.root.findByType(PuckMarkerMeasurement).props.compact).toBe(false);
     act(() => tree.unmount()); jest.useRealTimers();

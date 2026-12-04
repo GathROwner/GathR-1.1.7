@@ -1,0 +1,129 @@
+{
+  "method": "Actual Hybrid marker and shared layout hook with browser measurements; simulated map, no native map interaction",
+  "rows": [
+    {
+      "scenario": "ordinary clearance",
+      "before": true,
+      "offset": {
+        "anchor": [
+          200,
+          300
+        ],
+        "coordinate": [
+          200,
+          282
+        ]
+      },
+      "compact": false,
+      "geometry": {
+        "bounds": {
+          "left": -46.078125,
+          "right": 46.078125,
+          "top": -101.6875,
+          "bottom": 0
+        },
+        "compactBounds": {
+          "left": -15.90625,
+          "right": 15.90625,
+          "top": -28,
+          "bottom": 0
+        },
+        "dock": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "scenario": "ordinary clearance",
+      "before": false,
+      "offset": {
+        "anchor": [
+          200,
+          300
+        ],
+        "coordinate": [
+          200,
+          282
+        ]
+      },
+      "compact": false,
+      "geometry": {
+        "bounds": {
+          "left": -46.078125,
+          "right": 46.078125,
+          "top": -101.6875,
+          "bottom": 0
+        },
+        "compactBounds": {
+          "left": -15.90625,
+          "right": 15.90625,
+          "top": -28,
+          "bottom": 0
+        },
+        "dock": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "scenario": "full marker cannot fit nearby",
+      "before": true,
+      "offset": {
+        "anchor": [
+          200,
+          300
+        ],
+        "coordinate": [
+          200,
+          300
+        ],
+        "compact": true
+      },
+      "compact": true,
+      "geometry": {
+        "bounds": {
+          "left": -46.078125,
+          "right": 46.078125,
+          "top": -101.6875,
+          "bottom": 0
+        },
+        "compactBounds": {
+          "left": -15.90625,
+          "right": 15.90625,
+          "top": -28,
+          "bottom": 0
+        },
+        "dock": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "scenario": "full marker cannot fit nearby",
+      "before": false,
+      "offset": null,
+      "compact": false,
+      "geometry": {
+        "bounds": {
+          "left": -46.078125,
+          "right": 46.078125,
+          "top": -101.6875,
+          "bottom": 0
+        },
+        "compactBounds": {
+          "left": -15.90625,
+          "right": 15.90625,
+          "top": -28,
+          "bottom": 0
+        },
+        "dock": [
+          0,
+          0
+        ]
+      }
+    }
+  ]
+}

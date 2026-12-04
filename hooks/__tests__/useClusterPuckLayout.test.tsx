@@ -88,11 +88,17 @@ describe('settled measured cluster/puck layout transaction', () => {
     await idle(); snapshot.coordinate[0] = 1; snapshot.bounds.right = 18;
     resolveOld([0.2, 0.4]); await microtasks(); expect(layout.offsets).toEqual({});
   });
-  it('uses the measured compact count when the full card needs a long jump', async () => {
+  it('retains the full marker at its real location when only a count bubble would fit', async () => {
     act(() => layout.recordMarkerGeometry('0', { bounds: { left: -90, right: 90, top: -90, bottom: 90 }, compactBounds: { left: -12, right: 12, top: -24, bottom: 0 }, dock: [0, 0] }));
     await idle();
-    expect(layout.offsets['0'].compact).toBe(true);
-    expect(map.current.getCoordinateFromView).toHaveBeenCalledWith([228, 460]);
+    expect(layout.offsets['0']).toBeUndefined();
+    expect(map.current.getCoordinateFromView).not.toHaveBeenCalled();
+  });
+  it('moves the full marker without choosing the smaller count when both fit', async () => {
+    act(() => layout.recordMarkerGeometry('0', { bounds: { left: -20, right: 20, top: -24, bottom: 0 }, compactBounds: { left: -12, right: 12, top: -24, bottom: 0 }, dock: [0, 0] }));
+    await idle();
+    expect(layout.offsets['0']).toEqual({ anchor: [0.001, 0.001], coordinate: [0.236, 0.46] });
+    expect(map.current.getCoordinateFromView).toHaveBeenCalledWith([236, 460]);
   });
   it('tests the currently docked visible bounds, not the undocked anchor', async () => {
     act(() => layout.recordMarkerGeometry('0', { bounds: { left: -20, right: 20, top: -24, bottom: 0 }, dock: [40, 0] }));

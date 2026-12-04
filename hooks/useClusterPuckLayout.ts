@@ -3,7 +3,7 @@ import type { Cluster } from '../types/events';
 import { observePuck } from '../utils/puckDiagnostics';
 import { isMapCameraGestureActive } from '../utils/mapCameraGestures';
 import { matchesCameraProjection, sampleCameraProjection, type CameraProjection, type ProjectionMap } from '../utils/puckCameraProjection';
-import { canPlaceRect, getClusterPuckTranslation, MAX_PUCK_DISPLACEMENT, rectsOverlap, translateRect, type MapRect, type MarkerGeometry, type PuckDisplacement, type PuckSnapshot } from '../utils/clusterPuckLayout';
+import { getClusterPuckTranslation, MAX_PUCK_DISPLACEMENT, rectsOverlap, translateRect, type MapRect, type MarkerGeometry, type PuckDisplacement, type PuckSnapshot } from '../utils/clusterPuckLayout';
 export type { PuckSnapshot } from '../utils/clusterPuckLayout';
 
 type Options = {
@@ -156,24 +156,17 @@ export function useClusterPuckLayout(options: Options) {
           if (!point(c.screen)) { observePuck('invalid-projection', { rank }); continue; }
           const markerRect = visibleRect(c);
           observePuck('candidate', { rank, width: c.geometry.bounds.right - c.geometry.bounds.left, height: c.geometry.bounds.bottom - c.geometry.bounds.top, compactWidth: c.geometry.compactBounds ? c.geometry.compactBounds.right - c.geometry.compactBounds.left : 0, compactHeight: c.geometry.compactBounds ? c.geometry.compactBounds.bottom - c.geometry.compactBounds.top : 0, dockX: c.geometry.dock[0], dockY: c.geometry.dock[1], overlap: Number(rectsOverlap(markerRect, puckRect)) });
-          // Only a current visible overlap starts a displacement/compact fallback.
+          // Clearance changes position only, never the marker's presentation.
+          // If the full marker cannot fit nearby, keep it at its real location
+          // rather than replacing its venue graphics and badges with a count.
           if (!rectsOverlap(markerRect, puckRect)) continue;
           const occupied = [...placed].filter(([id]) => id !== c.cluster.id).map(([, bounds]) => bounds);
-          let compact = false;
-          let chosenRect = markerRect;
-          let delta = getClusterPuckTranslation(markerRect, puckRect, viewport, occupied, MAX_PUCK_DISPLACEMENT, c.geometry.dock);
-          if (!delta && c.geometry.compactBounds) {
-            chosenRect = visibleRect(c, c.geometry.compactBounds);
-            delta = canPlaceRect(chosenRect, puckRect, viewport, occupied) && Math.hypot(...c.geometry.dock) <= MAX_PUCK_DISPLACEMENT
-              ? [0, 0]
-              : getClusterPuckTranslation(chosenRect, puckRect, viewport, occupied, MAX_PUCK_DISPLACEMENT, c.geometry.dock, false);
-            compact = !!delta;
-          }
+          const delta = getClusterPuckTranslation(markerRect, puckRect, viewport, occupied, MAX_PUCK_DISPLACEMENT, c.geometry.dock);
           if (!delta) { observePuck('no-clearance', { rank }); continue; }
-          observePuck('chosen', { rank, compact: Number(compact) });
+          observePuck('chosen', { rank, compact: 0 });
           const coordinate = await map.getCoordinateFromView([c.screen[0] + c.geometry.dock[0] + delta[0], c.screen[1] + c.geometry.dock[1] + delta[1]]);
           if (!current()) { observePuck('stale-generation'); return; }
-          if (point(coordinate)) { next[c.cluster.id] = { anchor: c.anchor, coordinate, ...(compact ? { compact: true } : {}) }; placed.set(c.cluster.id, translateRect(chosenRect, delta)); committedMoves.push({ rank, dx: c.geometry.dock[0] + delta[0], dy: c.geometry.dock[1] + delta[1], compact: Number(compact) }); }
+          if (point(coordinate)) { next[c.cluster.id] = { anchor: c.anchor, coordinate }; placed.set(c.cluster.id, translateRect(markerRect, delta)); committedMoves.push({ rank, dx: c.geometry.dock[0] + delta[0], dy: c.geometry.dock[1] + delta[1], compact: 0 }); }
           else observePuck('invalid-reverse', { rank });
         }
         // Read location first so a slow provider cannot create an unchecked
