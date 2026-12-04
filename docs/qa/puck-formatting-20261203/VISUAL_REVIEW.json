@@ -1,0 +1,15 @@
+{
+  "findings": [
+    "Ordinary clearance retains venue image, category icons and separate venue/event/special totals",
+    "Crowded baseline reproduces pale count-only bubble",
+    "Candidate retains complete marker at original anchor when full placement cannot fit",
+    "Pill alignment, spacing, colors and photo hierarchy preserved"
+  ],
+  "limitation": "No native Mapbox/Yoga or device-adoption claim. Crowded fallback may still overlap location dot.",
+  "renderedReviewed": true,
+  "imageSHA256": "6D577A67A9C34765DDEE9A4C3FDB6447899DEBFE2B4576DB1DFE054E0AE2A29D",
+  "atUTC": "2026-12-04T00:47:32.5232133Z",
+  "commit": "d154d877fa894967f7d6cf134e56cc9076410201",
+  "method": "Actual Hybrid marker and shared measurement wrapper; baseline and candidate hooks with browser measurements and simulated projections",
+  "artifact": "docs/qa/puck-formatting-20261203/comparison.png"
+}

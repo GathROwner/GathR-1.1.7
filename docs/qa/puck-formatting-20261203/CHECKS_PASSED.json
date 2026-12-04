@@ -1,0 +1,17 @@
+{
+  "deviceAdoptionVerified": false,
+  "channel": "production",
+  "releaseRenderMatchesReviewedImage": true,
+  "suitesPassed": 6,
+  "platform": "ios",
+  "lintErrors": 0,
+  "nativeChanges": false,
+  "reviewedImageSHA256": "6D577A67A9C34765DDEE9A4C3FDB6447899DEBFE2B4576DB1DFE054E0AE2A29D",
+  "runtime": "1.1.20",
+  "testsPassed": 77,
+  "renderExit": 0,
+  "typescriptExit": 0,
+  "atUTC": "2026-12-04T00:48:15.3989920Z",
+  "commit": "d154d877fa894967f7d6cf134e56cc9076410201",
+  "nativeAppearanceVerified": false
+}

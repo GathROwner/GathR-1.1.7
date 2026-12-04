@@ -1,0 +1,20 @@
+{
+  "finalEasAssetCount": 112,
+  "previousLiveCommit": "b06809e0d8e9c26b39815c717eebe340ff1498b5",
+  "nativeAppearanceVerified": false,
+  "groupId": "61cc4a2a-72e8-4f03-8554-3ba39f4fe257",
+  "renderedReviewVerified": true,
+  "updateId": "01a23e89-186c-76fb-a246-7240ba396a03",
+  "platform": "ios",
+  "channel": "production",
+  "dashboard": "https://expo.dev/accounts/craigb/projects/gathr/updates/61cc4a2a-72e8-4f03-8554-3ba39f4fe257",
+  "moduleCount": 2581,
+  "sourceCommit": "d154d877fa894967f7d6cf134e56cc9076410201",
+  "otherTargetsPublished": false,
+  "nativeChanges": false,
+  "deviceAdoptionVerified": false,
+  "status": "VERIFIED_NEWEST_IOS_PRODUCTION",
+  "atUTC": "2026-12-04T00:52:41.8848502Z",
+  "runtime": "1.1.20",
+  "implementationCommit": "9ace734"
+}
