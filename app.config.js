@@ -1,4 +1,5 @@
 // app.config.js
+/* global __dirname */
 const fs = require("fs");
 const path = require("path");
 
@@ -204,7 +205,9 @@ plugins: [
         "android": {
           "buildToolsVersion": "36.0.0",
           "compileSdkVersion": 36,
-          "targetSdkVersion": 36
+          "targetSdkVersion": 36,
+          // Run R8 for Android release builds; debug builds stay unminified.
+          "enableMinifyInReleaseBuilds": true
         }
       }
     ],
@@ -259,6 +262,7 @@ plugins: [
       }
     ],
 
+    "./plugins/withAndroidReleaseOptimizer",
     "@react-native-community/datetimepicker",
     "@react-native-firebase/app-check",
 
