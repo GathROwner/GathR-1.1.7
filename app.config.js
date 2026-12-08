@@ -207,7 +207,8 @@ plugins: [
           "compileSdkVersion": 36,
           "targetSdkVersion": 36,
           // Run R8 for Android release builds; debug builds stay unminified.
-          "enableMinifyInReleaseBuilds": true
+          "enableMinifyInReleaseBuilds": true,
+          "extraProguardRules": require('./plugins/withAndroidReleaseOptimizer').EXPO_REFLECTION_RULES
         }
       }
     ],
